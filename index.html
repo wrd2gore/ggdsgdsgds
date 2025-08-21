@@ -1,0 +1,2086 @@
+<html lang="en"><head>
+    <meta property="og:title" content="BloxTools – Roblox Copying Tools">
+<meta property="og:description" content="Copy games, clothes, and UGC on Roblox – for free, with premium-level speed and support.">
+<meta property="og:url" content="https://bloxtools.space">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://bloxtools.space/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="keywords" content="copy games, copy clothes, follow bot, roblox free followers, roblox follow bot, roblox followers, roblox shirt, roblox shirt bot, roblox copy game, roblox download game,BloxTools">
+<meta name="robots" content="index">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BloxTools – Free Roblox game, clothing, and UGC copying tools. Easy to use, fast, and secure.">
+    <title>BloxTools – Roblox Copy Tools</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Rain Effect */
+        #rainCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        /* Navigation */
+        #navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 40;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(147, 51, 234, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo-section:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #9333ea, #6b21a8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.4);
+        }
+
+        .logo-icon span {
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #fff, #f3e8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            position: relative;
+            background: none;
+            border: none;
+            color: #d1d5db;
+            font-size: 1.125rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #9333ea, #6b21a8);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #9333ea;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(147, 51, 234, 0.1);
+        }
+
+        .mobile-nav {
+            display: none;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(147, 51, 234, 0.2);
+        }
+
+        .mobile-nav-content {
+            padding: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link {
+            background: none;
+            border: none;
+            color: #d1d5db;
+            font-size: 1.125rem;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 8px;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-link:hover {
+            color: #9333ea;
+            background: rgba(147, 51, 234, 0.05);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(147, 51, 234, 0.05),
+    rgba(0, 0, 0, 1)
+  );
+  z-index: -2;
+}
+
+
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .bg-element-1 {
+            top: 25%;
+            left: 25%;
+            width: 384px;
+            height: 384px;
+            background: rgba(147, 51, 234, 0.05);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .bg-element-2 {
+            bottom: 25%;
+            right: 25%;
+            width: 512px;
+            height: 512px;
+            background: rgba(147, 51, 234, 0.03);
+            animation: pulse 4s ease-in-out infinite 1s;
+        }
+
+        .bg-element-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 640px;
+            height: 640px;
+            background: linear-gradient(45deg, rgba(147, 51, 234, 0.02), rgba(107, 33, 168, 0.02));
+            animation: spin 20s linear infinite;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            max-width: 80rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(to right, rgba(147, 51, 234, 0.1), rgba(107, 33, 168, 0.1));
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 50px;
+            padding: 12px 24px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero-badge i {
+            color: #9333ea;
+        }
+
+        .hero-badge span {
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .cursor {
+            color: #9333ea;
+            animation: blink 1s infinite;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .title-blox {
+            background: linear-gradient(to right, #fff, #f3e8ff, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-tools {
+            background: linear-gradient(to right, #9333ea, #6b21a8, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(147, 51, 234, 0.3));
+        }
+
+        .hero-description {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            color: #d1d5db;
+            margin-bottom: 3rem;
+            max-width: 64rem;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+
+        .hero-btn {
+            position: relative;
+            background: linear-gradient(to right, #9333ea, #6b21a8);
+            border: none;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.25);
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(147, 51, 234, 0.5);
+        }
+
+        .btn-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .hero-btn:hover .btn-shimmer {
+            left: 100%;
+        }
+
+        .btn-content {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-content i {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-btn:hover .btn-content i {
+            transform: translateX(4px);
+        }
+
+        /* Tools Section */
+        .tools-section {
+  position: relative;
+  background: none !important;
+  overflow: hidden;
+  min-height: 100vh; /* Pour que le fond ait de la place */
+  z-index: 0;
+}
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-white {
+            background: linear-gradient(to right, #fff, #d1d5db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-purple {
+            background: linear-gradient(to right, #9333ea, #6b21a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: #9ca3af;
+            max-width: 32rem;
+            margin: 0 auto;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 88rem;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            position: relative;
+            background: linear-gradient(to bottom, rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.4));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.5s ease;
+            overflow: visible;
+        }
+
+        .tool-card:hover {
+            transform: scale(1.02) translateY(-8px);
+            border-color: rgba(147, 51, 234, 0.4);
+        }
+
+        .tool-card.featured {
+            border: 2px solid rgba(147, 51, 234, 0.5);
+            padding-top: 3rem;
+        }
+
+        .tool-card.featured:hover {
+            border-color: rgba(147, 51, 234, 0.7);
+        }
+
+        .card-glow {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(147, 51, 234, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            border-radius: 24px;
+        }
+
+        .tool-card:hover .card-glow {
+            opacity: 1;
+        }
+
+        .card-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, #9333ea, transparent);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .tool-card.featured .card-border {
+            height: 8px;
+            background: linear-gradient(to right, #9333ea, #6b21a8, #9333ea);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #9333ea, #6b21a8);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.5);
+            z-index: 20;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #9333ea, #6b21a8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.25);
+        }
+
+        .card-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .card-subtitle {
+            color: #9333ea;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #d1d5db;
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .card-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            color: white;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #9333ea, #6b21a8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-icon i {
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .feature span {
+            color: #d1d5db;
+            transition: color 0.3s ease;
+        }
+
+        .card-footer {
+            text-align: center;
+        }
+
+        .card-cta-text {
+            color: #9333ea;
+            font-weight: bold;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-btn {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(to right, #9333ea, #6b21a8);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.25);
+            overflow: hidden;
+        }
+
+        .card-btn:hover {
+            box-shadow: 0 12px 40px rgba(147, 51, 234, 0.5);
+        }
+
+        .card-btn:hover .btn-shimmer {
+            left: 100%;
+        }
+
+        .card-btn:hover .btn-content i {
+            transform: translateX(4px);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 8rem 0;
+            background: linear-gradient(to bottom, #000, rgba(17, 24, 39, 0.3), #000);
+        }
+
+        .faq-container {
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(to right, rgba(17, 24, 39, 0.5), rgba(17, 24, 39, 0.3));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(147, 51, 234, 0.4);
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.1);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 600;
+            padding: 1.5rem 2rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: #9333ea;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            color: #d1d5db;
+            padding: 0 2rem 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 8rem 0;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .bg-element-4 {
+            top: 50%;
+            left: 25%;
+            width: 384px;
+            height: 384px;
+            background: rgba(147, 51, 234, 0.05);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .bg-element-5 {
+            bottom: 25%;
+            right: 25%;
+            width: 384px;
+            height: 384px;
+            background: rgba(107, 33, 168, 0.05);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .contact-content {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 24rem;
+            margin: 0 auto;
+        }
+
+        .contact-btn {
+            position: relative;
+            padding: 1rem 2.5rem;
+            border-radius: 16px;
+            font-size: 1.125rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .contact-btn.primary {
+            background: linear-gradient(to right, #9333ea, #6b21a8);
+            border: none;
+            color: white;
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.25);
+        }
+
+        .contact-btn.primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(147, 51, 234, 0.5);
+        }
+
+        .contact-btn.secondary {
+            background: transparent;
+            border: 2px solid rgba(147, 51, 234, 0.5);
+            color: #9333ea;
+        }
+
+        .contact-btn.secondary:hover {
+            background: rgba(147, 51, 234, 0.1);
+            border-color: #9333ea;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.25);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            background: linear-gradient(to top, #111827, #000);
+            border-top: 1px solid rgba(147, 51, 234, 0.2);
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 1.125rem;
+        }
+
+        .heart {
+            color: #9333ea;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .mobile-nav.active {
+                display: block;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .contact-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+/* Carousel Styles */
+.carousel-wrapper {
+  position: relative;
+  max-width: 100%;
+  overflow: visible;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+.tools-carousel {
+  display: flex;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+.tool-card {
+  flex: 0 0 calc(100% / 3);
+  max-width: calc(100% / 3);
+  box-sizing: border-box;
+  margin: 0 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  color: white;
+  scroll-snap-align: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: scale(0.85);
+  opacity: 0.6;
+}
+.tool-card.active {
+  transform: scale(1.1);
+  opacity: 1;
+  z-index: 2;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+}
+.carousel-btn.prev { left: 0; }
+.carousel-btn.next { right: 0; }
+  }
+  @media (max-width: 768px) {
+    .tools-carousel {
+      flex-direction: column;
+      overflow-x: visible;
+    }
+
+    .carousel-btn {
+      display: none;
+    }
+  }
+  /* Ensure Try Now links display as buttons */
+  .card-btn {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+  }
+  .tools-section,
+.faq-section {
+  background: none !important;
+}
+.star {
+  position: absolute;
+  background: white;
+  opacity: 0.6;
+  z-index: 0;
+  animation: twinkle 4s infinite ease-in-out;
+  transform: rotate(45deg);
+}
+
+.star.small {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+}
+
+.star.large {
+  width: 6px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+.star.plus::before,
+.star.plus::after {
+  content: '';
+  position: absolute;
+  background: white;
+  width: 2px;
+  height: 6px;
+  top: 0;
+  left: 0;
+  transform: rotate(0deg);
+  opacity: 0.8;
+}
+
+.star.plus::after {
+  transform: rotate(90deg);
+}
+
+.star.moving {
+  animation: moveStar 60s linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes moveStar {
+  0% {
+    transform: translate(0, 0) rotate(45deg);
+  }
+  100% {
+    transform: translate(-50vw, -50vh) rotate(45deg);
+  }
+}
+
+
+/* Shooting Stars */
+.shooting-star {
+  position: fixed;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+  transform: rotate(0deg);
+}
+@keyframes shoot-left {
+  from {
+    transform: translateX(0) rotate(1deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100vw) rotate(1deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shoot-right {
+  from {
+    transform: translateX(0) rotate(-1deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100vw) rotate(-1deg);
+    opacity: 0;
+  }
+}
+
+/* Comet */
+.comet {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 25px 10px rgba(255, 255, 255, 0.2);
+  animation: cometFly 15s linear infinite;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+@keyframes cometFly {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100vw) translateY(-50vh);
+    opacity: 0;
+  }
+}
+.space-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(147, 51, 234, 0.05) 0%, transparent 70%),
+              radial-gradient(circle at 20% 30%, rgba(107, 33, 168, 0.03) 0%, transparent 60%),
+              radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.04) 0%, transparent 50%);
+  background-color: black;
+  z-index: 0;
+  pointer-events: none;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+
+    </style>
+</head>
+<body>
+    <div style="position:absolute;left:-9999px;top:-9999px;">
+  BloxTools is a free Roblox copying tool platform offering instant access to game copiers, clothing copiers, and follow bots. Use BloxTools to copy Roblox games easily and securely.
+</div>
+
+    <!-- Rain Effect Canvas -->
+    <canvas id="rainCanvas" width="1365" height="953"></canvas>
+    
+    <!-- why u even reading ts cuh -->
+    <div class="black-hole">
+  <div class="accretion-disk"></div>
+</div>
+<div class="space-bg"></div>
+
+    <div id="shooting-stars-container"><div class="shooting-star" style="top: 254.721px; left: 1465px; transform: rotate(-45deg); animation: 2.69055s linear 0s 1 normal forwards running shoot-right; opacity: 1;"></div></div>
+
+
+
+    <!-- Navigation -->
+    <header id="navbar">
+        <div class="container">
+            <nav class="nav-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <span>BT</span>
+                    </div>
+                    <span class="logo-text">BloxTools</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="nav-links">
+                    <button class="nav-link active" data-section="home">Home</button>
+                    <button class="nav-link" data-section="tools">Tools</button>
+                    <button class="nav-link" data-section="faq">FAQ</button>
+                    <button class="nav-link" data-section="contact">Contact</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+
+            <!-- Mobile Navigation -->
+            <div class="mobile-nav" id="mobileNav">
+                <div class="mobile-nav-content">
+                    <button class="mobile-nav-link" data-section="home">Home</button>
+                    <button class="mobile-nav-link" data-section="tools">Tools</button>
+                    <button class="mobile-nav-link" data-section="faq">FAQ</button>
+                    <button class="mobile-nav-link" data-section="contact">Contact</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg">
+            <div class="bg-element bg-element-1"></div>
+            <div class="bg-element bg-element-2"></div>
+            <div class="bg-element bg-element-3"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span id="typedText">Free, high quality Roblox Tools</span>
+                    <span class="cursor">|</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="title-blox">Blox</span>
+                    <span class="title-tools">Tools</span>
+                </h1>
+
+<section id="hero-description" style="padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; color: #d1d5db; text-align: center;">
+  <h2 style="font-size: 2rem; font-weight: bold; margin-bottom: 1rem;">
+    Discover the Power of BloxTools
+  </h2>
+  <p style="font-size: 1.125rem; line-height: 1.8;">
+    BloxTools is the #1 platform for Roblox creators who want to copy games, download clothing assets, and duplicate UGC items effortlessly. Whether you're building your own Roblox world or upgrading your avatar's style, BloxTools gives you access to free, fast, and reliable tools. Our advanced game copier, shirt copier, and follow bot are optimized for speed, simplicity, and security. No login required. No cost. Just pure copying power. Try BloxTools today and experience the easiest way to grow on Roblox.
+  </p>
+  <p style="font-size: 1rem; margin-top: 1.5rem;">
+    Compatible with all major Roblox versions. Updated frequently. Community-supported on <a href="https://discord.gg/atryx" style="color:#9333ea; text-decoration: underline;">Discord</a>.
+  </p>
+</section>
+
+
+                <button class="hero-btn" data-section="tools">
+                    <span class="btn-shimmer" style="left: -100%;"></span>
+                    <span class="btn-content">
+                        Start Your Journey
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+
+  <section id="tools" class="tools-section">
+      
+      <div class="hero-bg"></div>
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="title-white">Our selection of </span>
+        <span class="title-purple">tools</span>
+      </h2>
+      <p class="section-subtitle">Professional-grade tools designed to enhance your Roblox experience</p>
+    </div>
+
+    <div class="carousel-wrapper">
+      <button class="carousel-btn prev" aria-label="Précédent">‹</button>
+      <div class="tools-carousel" style="transform: translateX(0px);">
+
+        <!-- Card: Copy Games -->
+        <article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge">⭐  INSTANT COPY </div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="	fas fa-gamepad"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Copy Games</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Copy any game super efficiently and with ease using our advanced AI technology!</p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Advanced game copy AI</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Class S Support</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Frequent Updates</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Multiple working bots</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Game Copier</div>
+              <a href="/tools/creator/gc.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article>
+        <!-- Card: Copy Clothes -->
+        <article class="tool-card featured active">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge"> ✅ ANY CLOTHES</div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-shirt"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Copy Clothes</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Fastest clothing copier! Faster than the competition with premium features.</p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Fast and easy shirt copier</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Class S Support</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited uses</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Advanced clothing copying bots</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Clothing Copier</div>
+              <!-- Clothing Copier -->
+<a href="/tools/creator/cc.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card: Follow Bot -->
+        <article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+           <div class="popular-badge">⭐ MOST POPULAR</div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="	fas fa-robot"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Follow Bot</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">This tool used to cost money but we made it free! Get thousands of followers instantly.</p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Thousands of bots ready to follow</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Class S Support</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited uses</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>100% uptime to date</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Follow Botter</div>
+             <!-- Follower Bot -->
+<a href="/tools/creator/fb.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article>
+        
+         <article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge"> 🔥 HOT 🔥 </div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-crown"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">UGC Copier</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Copy any UGC of the marketplace for free and instantly !
+        <br>
+            </p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Instant Copy</span></div>
+               <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited Copy</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-cogs"></i></div><span>Unlimited and free</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">UGC Copier</div>
+             <!-- UGC Copier -->
+<a href="/tools/creator/uc.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge"> OP </div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-crown"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Accessory Copier</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Copy any Accessory of the marketplace for free and instantly !
+        <br>
+            </p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Instant Copy</span></div>
+               <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited Copy</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-cogs"></i></div><span>Unlimited and free</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Accessory Copier</div>
+             <!-- UGC Copier -->
+<a href="/tools/creator/ac.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Placeholder: Futur Outil 1 -->
+        <article class="tool-card upgrade">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="	fas fa-users"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Group Stats Booster</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+             <p class="card-description">Get Thousands of visits , likes and favorite stats in your game !
+             <br>
+             </p>
+             <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Automatic member addition</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><span>Supports multiple groups</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-cogs"></i></div><span>Unlimited and free</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Group Growth Tool</div>
+             <!-- Group Stats Booster -->
+<a href="/tools/creator/gsb.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article>
+        
+        
+
+        <!-- Placeholder: Futur Outil 2 -->
+         <article class="tool-card upgrade">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-tools"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Game Visits Booster</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+             <p class="card-description">Get Thousands of users added in your group for free !
+             </p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Instant visits added</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-x"></i></div><span> ⚠️ 5 USES PER GAME MAX ⚠️</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-shield"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Multiple Games Support</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Group Growth Tool</div>
+              <!-- Game Botter -->
+<a href="/tools/creator/gb.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article>
+
+      <article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge">⭐  INSTANT COPY </div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="	fas fa-gamepad"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Copy Games</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Copy any game super efficiently and with ease using our advanced AI technology!</p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Advanced game copy AI</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Class S Support</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Frequent Updates</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Multiple working bots</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Game Copier</div>
+              <a href="/tools/creator/gc.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article><article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge"> ✅ ANY CLOTHES</div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-shirt"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Copy Clothes</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Fastest clothing copier! Faster than the competition with premium features.</p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Fast and easy shirt copier</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Class S Support</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited uses</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Advanced clothing copying bots</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Clothing Copier</div>
+              <!-- Clothing Copier -->
+<a href="/tools/creator/cc.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article><article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+           <div class="popular-badge">⭐ MOST POPULAR</div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="	fas fa-robot"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Follow Bot</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">This tool used to cost money but we made it free! Get thousands of followers instantly.</p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Thousands of bots ready to follow</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Class S Support</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited uses</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>100% uptime to date</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Follow Botter</div>
+             <!-- Follower Bot -->
+<a href="/tools/creator/fb.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article><article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge"> 🔥 HOT 🔥 </div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-crown"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">UGC Copier</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Copy any UGC of the marketplace for free and instantly !
+        <br>
+            </p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Instant Copy</span></div>
+               <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited Copy</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-cogs"></i></div><span>Unlimited and free</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">UGC Copier</div>
+             <!-- UGC Copier -->
+<a href="/tools/creator/uc.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article><article class="tool-card featured">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="popular-badge"> OP </div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-crown"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Accessory Copier</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+            <p class="card-description">Copy any Accessory of the marketplace for free and instantly !
+        <br>
+            </p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Instant Copy</span></div>
+               <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Unlimited Copy</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-cogs"></i></div><span>Unlimited and free</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Accessory Copier</div>
+             <!-- UGC Copier -->
+<a href="/tools/creator/ac.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article><article class="tool-card upgrade">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="	fas fa-users"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Group Stats Booster</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+             <p class="card-description">Get Thousands of visits , likes and favorite stats in your game !
+             <br>
+             </p>
+             <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Automatic member addition</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><span>Supports multiple groups</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-cogs"></i></div><span>Unlimited and free</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Group Growth Tool</div>
+             <!-- Group Stats Booster -->
+<a href="/tools/creator/gsb.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article><article class="tool-card upgrade">
+          <div class="card-glow"></div>
+          <div class="card-border"></div>
+          <div class="card-content">
+            <div class="card-header">
+              <div class="card-icon"><i class="fas fa-tools"></i></div>
+              <div class="card-title-section">
+                <h3 class="card-title">Game Visits Booster</h3>
+                <span class="card-subtitle">(BloxTools)</span>
+              </div>
+            </div>
+             <p class="card-description">Get Thousands of users added in your group for free !
+             </p>
+            <div class="card-features">
+              <div class="feature"><div class="feature-icon"><i class="fas fa-star"></i></div><span>Instant visits added</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-x"></i></div><span> ⚠️ 5 USES PER GAME MAX ⚠️</span></div>
+              <div class="feature"><div class="feature-icon"><i class="fas fa-shield"></i></div><span>Secure and undetectable</span></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-check"></i></div><span>Multiple Games Support</span></div>
+            </div>
+            <div class="card-footer">
+              <div class="card-cta-text">Group Growth Tool</div>
+              <!-- Game Botter -->
+<a href="/tools/creator/gb.php" class="card-btn hero-btn">
+  Try Now <i class="fas fa-arrow-right"></i>
+</a>
+            </div>
+          </div>
+        </article></div>
+      <button class="carousel-btn next" aria-label="Suivant">›</button>
+    </div>
+
+    </div></section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-white">Frequently Asked </span>
+                    <span class="title-purple">Questions</span>
+                </h2>
+                <p class="section-subtitle">Here are some common questions people ask us about our services.</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Will I be terminated for using this service?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No you will not be banned for using our services. We ensure complete safety and compliance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Does this break the Roblox ToS?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our platform makes sure to not break any Terms of service. Your safety is our primary concern.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is roblox against the use of this platform?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Roblox has accepted the use of our services on its platform, and it does not abide or break the Roblox Terms of service.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How long does this take?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most of the time the assets load under two minutes. If this takes longer please contact our support team.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-bg">
+            <div class="bg-element bg-element-4"></div>
+            <div class="bg-element bg-element-5"></div>
+        </div>
+
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">
+                    <span class="title-white">Looking for </span>
+                    <span class="title-purple">contact?</span>
+                </h2>
+                <p class="section-subtitle">Check out some ways to contact us and get the support you need</p>
+
+                <div class="contact-buttons">
+                    <button class="contact-btn primary" onclick="window.location.href='https://discord.gg/atryx'">
+                        <span class="btn-shimmer"></span>
+                        <span class="btn-content">Discord</span>
+                    </button>
+                    <button class="contact-btn secondary" onclick="window.location.href='https://discord.gg/atryx'">
+                        <span class="btn-content">Online</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                Copyright 2024 BloxTools. All rights reserved. | Made with 
+                <span class="heart">❤️</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const carousel = document.querySelector('.tools-carousel');
+  let cards = Array.from(carousel.querySelectorAll('.tool-card'));
+  let currentIndex = 0;
+
+  
+  const total = cards.length;
+  cards.forEach(card => carousel.appendChild(card.cloneNode(true)));
+  cards = Array.from(carousel.querySelectorAll('.tool-card'));
+
+  function updateTransform() {
+    const cardWidth = cards[0].offsetWidth + 32;
+    carousel.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+
+    cards.forEach((card, index) => {
+      card.classList.remove('active');
+    });
+
+    const visibleIndex = currentIndex + 1; // carte centrale
+    if (cards[visibleIndex]) cards[visibleIndex].classList.add('active');
+  }
+
+  document.querySelector('.carousel-btn.next').addEventListener('click', () => {
+    currentIndex++;
+    if (currentIndex >= total) {
+      carousel.style.transition = 'none';
+      currentIndex = 0;
+      carousel.style.transform = `translateX(0px)`;
+      void carousel.offsetWidth;
+      carousel.style.transition = 'transform 0.5s ease';
+      currentIndex++;
+    }
+    updateTransform();
+  });
+
+  document.querySelector('.carousel-btn.prev').addEventListener('click', () => {
+    if (currentIndex === 0) {
+      carousel.style.transition = 'none';
+      currentIndex = total;
+      carousel.style.transform = `translateX(-${currentIndex * (cards[0].offsetWidth + 32)}px)`;
+      void carousel.offsetWidth;
+      carousel.style.transition = 'transform 0.5s ease';
+      currentIndex--;
+    } else {
+      currentIndex--;
+    }
+    updateTransform();
+  });
+
+  updateTransform();
+});
+        
+        let raindrops = [];
+        let mousePosition = { x: 0, y: 0 };
+        let currentTextIndex = 0;
+        const texts = ["BloxTools", "Premium Roblox bots", "Free, high quality Roblox Tools!"];
+
+       
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            initRainEffect();
+            initNavigation();
+            initTypingEffect();
+            initFAQ();
+            updateTransform();
+            initScrollAnimations();
+        });
+
+        
+        function initRainEffect() {
+            const canvas = document.getElementById('rainCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initRaindrops();
+            }
+
+            function initRaindrops() {
+                const density = Math.floor(window.innerWidth / 15);
+                raindrops = [];
+
+                for (let i = 0; i < density; i++) {
+                    raindrops.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        length: Math.random() * 20 + 10,
+                        opacity: Math.random() * 0.2 + 0.1,
+                        speed: Math.random() * 5 + 5
+                    });
+                }
+            }
+
+            function drawRain() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                raindrops.forEach(drop => {
+                    ctx.beginPath();
+                    ctx.moveTo(drop.x, drop.y);
+                    ctx.lineTo(drop.x, drop.y + drop.length);
+
+                    const gradient = ctx.createLinearGradient(drop.x, drop.y, drop.x, drop.y + drop.length);
+                    gradient.addColorStop(0, `rgba(255, 192, 203, 0)`);
+                    gradient.addColorStop(1, `rgba(255, 192, 203, ${drop.opacity})`);
+
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    drop.y += drop.speed;
+
+                    if (drop.y > canvas.height) {
+                        drop.y = -drop.length;
+                        drop.x = Math.random() * canvas.width;
+                    }
+                });
+
+                requestAnimationFrame(drawRain);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            drawRain();
+        }
+
+        
+        function initCursorGlow() {
+            const cursorGlow = document.getElementById('cursorGlow');
+
+            document.addEventListener('mousemove', (e) => {
+                mousePosition.x = e.clientX;
+                mousePosition.y = e.clientY;
+
+                cursorGlow.style.left = (e.clientX - 16) + 'px';
+                cursorGlow.style.top = (e.clientY - 16) + 'px';
+            });
+        }
+
+        
+        function initNavigation() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileNav.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const section = e.target.getAttribute('data-section');
+                    scrollToSection(section);
+                    
+                    
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    if (!e.target.classList.contains('mobile-nav-link')) {
+                        e.target.classList.add('active');
+                    } else {
+                        document.querySelector(`.nav-link[data-section="${section}"]`).classList.add('active');
+                    }
+
+                   
+                    mobileNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                });
+            });
+
+           
+            const heroBtn = document.querySelector('.hero-btn');
+            if (heroBtn) {
+                heroBtn.addEventListener('click', () => {
+                    scrollToSection('tools');
+                });
+            }
+        }
+
+        
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const offsetTop = sectionId === 'home' ? 0 : element.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        
+        function initTypingEffect() {
+            const typedTextElement = document.getElementById('typedText');
+            
+            function typeText() {
+                const currentText = texts[currentTextIndex];
+                let index = 0;
+                
+                const typeTimer = setInterval(() => {
+                    if (index <= currentText.length) {
+                        typedTextElement.textContent = currentText.slice(0, index);
+                        index++;
+                    } else {
+                        clearInterval(typeTimer);
+                        setTimeout(() => {
+                            
+                            const backspaceTimer = setInterval(() => {
+                                if (index > 0) {
+                                    typedTextElement.textContent = currentText.slice(0, index - 1);
+                                    index--;
+                                } else {
+                                    clearInterval(backspaceTimer);
+                                    currentTextIndex = (currentTextIndex + 1) % texts.length;
+                                    setTimeout(typeText, 500);
+                                }
+                            }, 50);
+                        }, 2000);
+                    }
+                }, 100);
+            }
+
+            typeText();
+        }
+
+        
+        function initFAQ() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqItem = question.parentElement;
+                    const isActive = faqItem.classList.contains('active');
+                    
+                    
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    
+                    if (!isActive) {
+                        faqItem.classList.add('active');
+                    }
+                });
+            });
+        }
+
+       
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+           
+            const animateElements = document.querySelectorAll('.tool-card, .faq-item, .section-header');
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.hero-btn, .card-btn, .contact-btn');
+            
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    const shimmer = button.querySelector('.btn-shimmer');
+                    if (shimmer) {
+                        shimmer.style.left = '100%';
+                        setTimeout(() => {
+                            shimmer.style.left = '-100%';
+                        }, 700);
+                    }
+                });
+            });
+        });
+
+     
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'tools', 'faq', 'contact'];
+            const scrollPosition = window.scrollY + 100;
+
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        const activeLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                }
+            });
+        });
+
+// Planets
+const planet1 = document.createElement('div');
+planet1.className = 'planet ring';
+planet1.style.width = '120px';
+planet1.style.height = '120px';
+planet1.style.top = '20%';
+planet1.style.left = '10%';
+document.body.appendChild(planet1);
+
+const planet2 = document.createElement('div');
+planet2.className = 'planet ring';
+planet2.style.width = '80px';
+planet2.style.height = '80px';
+planet2.style.bottom = '15%';
+planet2.style.right = '15%';
+document.body.appendChild(planet2);
+
+// Shooting Stars
+  function createShootingStar() {
+    const star = document.createElement('div');
+    star.classList.add('shooting-star');
+
+    const startY = Math.random() * window.innerHeight * 0.8;
+    const direction = Math.random() > 0.5 ? 'left' : 'right';
+    const distance = window.innerWidth + 200;
+    const duration = Math.random() * 3 + 2;
+
+    // Position initiale et styles
+    star.style.top = `${startY}px`;
+    star.style.left = direction === 'left' ? `-${distance}px` : `${window.innerWidth + 100}px`;
+    star.style.transform = direction === 'left' ? 'rotate(45deg)' : 'rotate(-45deg)';
+    star.style.animation = `shoot-${direction} ${duration}s linear forwards`;
+    star.style.opacity = 1;
+
+    document.getElementById('shooting-stars-container').appendChild(star);
+
+    // Supprimer après l'animation
+    setTimeout(() => star.remove(), duration * 1000);
+  }
+
+  // Génère des étoiles à intervalles aléatoires
+  setInterval(() => {
+    if (Math.random() > 0.4) createShootingStar();
+  }, 1500);
+
+// Single Comet
+const comet = document.createElement('div');
+comet.className = 'comet';
+comet.style.top = '60%';
+comet.style.left = '-50px';
+document.body.appendChild(comet);
+
+document.addEventListener('DOMContentLoaded', function () {
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    let sizeClass = Math.random() < 0.8 ? 'small' : 'large';
+    let plus = Math.random() < 0.3 ? 'plus' : '';
+    let moving = Math.random() < 0.2 ? 'moving' : '';
+
+    star.className = `star ${sizeClass} ${plus} ${moving}`;
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    document.body.appendChild(star);
+  }
+});
+
+
+    </script><div class="planet ring" style="width: 120px; height: 120px; top: 20%; left: 10%;"></div><div class="planet ring" style="width: 80px; height: 80px; bottom: 15%; right: 15%;"></div><div class="comet" style="top: 60%; left: -50px;"></div>
+
+<div class="star small  moving" style="left: 58.5138vw; top: 39.2184vh; animation-delay: 2.92951s;"></div><div class="star small plus moving" style="left: 59.5712vw; top: 76.6644vh; animation-delay: 2.70934s;"></div><div class="star small  " style="left: 23.1395vw; top: 74.8713vh; animation-delay: 0.804021s;"></div><div class="star small  " style="left: 49.107vw; top: 60.3497vh; animation-delay: 3.97488s;"></div><div class="star small  moving" style="left: 37.7852vw; top: 75.3971vh; animation-delay: 3.0524s;"></div><div class="star small  " style="left: 47.5048vw; top: 75.2791vh; animation-delay: 0.69986s;"></div><div class="star large plus " style="left: 41.8267vw; top: 1.38139vh; animation-delay: 2.36408s;"></div><div class="star small  " style="left: 75.8289vw; top: 38.3816vh; animation-delay: 3.5443s;"></div><div class="star small  moving" style="left: 59.5584vw; top: 94.7604vh; animation-delay: 3.39745s;"></div><div class="star small  " style="left: 99.2523vw; top: 12.7302vh; animation-delay: 2.31618s;"></div><div class="star small  " style="left: 60.3723vw; top: 25.5026vh; animation-delay: 0.255892s;"></div><div class="star small  " style="left: 28.9733vw; top: 60.0203vh; animation-delay: 0.135351s;"></div><div class="star large  " style="left: 54.2013vw; top: 56.0718vh; animation-delay: 1.31415s;"></div><div class="star small  " style="left: 26.9784vw; top: 0.430937vh; animation-delay: 0.459978s;"></div><div class="star small  " style="left: 55.2809vw; top: 22.8116vh; animation-delay: 3.22135s;"></div><div class="star large plus " style="left: 80.0827vw; top: 64.8217vh; animation-delay: 1.26681s;"></div><div class="star small plus " style="left: 7.34527vw; top: 99.9559vh; animation-delay: 1.16392s;"></div><div class="star small plus " style="left: 40.3444vw; top: 4.05987vh; animation-delay: 2.96051s;"></div><div class="star small plus " style="left: 98.7929vw; top: 44.2916vh; animation-delay: 3.65741s;"></div><div class="star small  " style="left: 20.1534vw; top: 53.5519vh; animation-delay: 0.570024s;"></div><div class="star large plus " style="left: 50.5774vw; top: 76.9149vh; animation-delay: 4.27741s;"></div><div class="star small  " style="left: 65.7902vw; top: 12.2192vh; animation-delay: 3.24252s;"></div><div class="star large plus " style="left: 46.2838vw; top: 21.1254vh; animation-delay: 1.31818s;"></div><div class="star small  " style="left: 9.76745vw; top: 19.5604vh; animation-delay: 4.34374s;"></div><div class="star small  " style="left: 19.6529vw; top: 17.4142vh; animation-delay: 0.958628s;"></div><div class="star large  " style="left: 94.7707vw; top: 20.506vh; animation-delay: 0.18087s;"></div><div class="star large  " style="left: 0.807761vw; top: 87.7133vh; animation-delay: 1.05597s;"></div><div class="star small  " style="left: 26.2279vw; top: 11.4981vh; animation-delay: 4.67734s;"></div><div class="star small  " style="left: 24.1755vw; top: 81.9241vh; animation-delay: 2.36285s;"></div><div class="star small plus moving" style="left: 97.0432vw; top: 30.04vh; animation-delay: 2.79682s;"></div><div class="star small  moving" style="left: 53.1232vw; top: 74.7497vh; animation-delay: 3.21597s;"></div><div class="star small plus " style="left: 8.97263vw; top: 34.0687vh; animation-delay: 3.35306s;"></div><div class="star small  " style="left: 12.0837vw; top: 43.2821vh; animation-delay: 0.619321s;"></div><div class="star small  " style="left: 43.3318vw; top: 33.9889vh; animation-delay: 3.65297s;"></div><div class="star small  " style="left: 35.3276vw; top: 18.8916vh; animation-delay: 0.978387s;"></div><div class="star large plus " style="left: 76.3576vw; top: 34.02vh; animation-delay: 1.24979s;"></div><div class="star small  moving" style="left: 92.9213vw; top: 60.3806vh; animation-delay: 0.0532868s;"></div><div class="star small plus " style="left: 63.6537vw; top: 98.8168vh; animation-delay: 1.60406s;"></div><div class="star small plus moving" style="left: 23.352vw; top: 36.6932vh; animation-delay: 1.22392s;"></div><div class="star small plus moving" style="left: 20.495vw; top: 75.2223vh; animation-delay: 3.69539s;"></div><div class="star large  " style="left: 16.8368vw; top: 87.9133vh; animation-delay: 1.68129s;"></div><div class="star small  " style="left: 16.1428vw; top: 10.0778vh; animation-delay: 2.80245s;"></div><div class="star small plus " style="left: 67.289vw; top: 95.2147vh; animation-delay: 4.00118s;"></div><div class="star small  " style="left: 34.3549vw; top: 17.6744vh; animation-delay: 4.06062s;"></div><div class="star small plus " style="left: 40.5182vw; top: 43.2018vh; animation-delay: 0.59158s;"></div><div class="star large  " style="left: 56.3813vw; top: 55.8242vh; animation-delay: 4.99673s;"></div><div class="star large  " style="left: 35.7084vw; top: 69.1656vh; animation-delay: 4.33033s;"></div><div class="star small plus " style="left: 23.0709vw; top: 33.8359vh; animation-delay: 2.15702s;"></div><div class="star small  " style="left: 76.8939vw; top: 57.5859vh; animation-delay: 2.66872s;"></div><div class="star large  moving" style="left: 93.4769vw; top: 76.8134vh; animation-delay: 2.13493s;"></div><div class="star small  " style="left: 84.2449vw; top: 25.4907vh; animation-delay: 0.797611s;"></div><div class="star small  " style="left: 38.4818vw; top: 83.5868vh; animation-delay: 4.60885s;"></div><div class="star small  " style="left: 2.92399vw; top: 98.5995vh; animation-delay: 0.740831s;"></div><div class="star large plus " style="left: 16.942vw; top: 4.73722vh; animation-delay: 0.59903s;"></div><div class="star small  " style="left: 93.0896vw; top: 13.6083vh; animation-delay: 0.666567s;"></div><div class="star small  " style="left: 86.591vw; top: 12.1434vh; animation-delay: 1.4136s;"></div><div class="star small plus " style="left: 20.3277vw; top: 95.3897vh; animation-delay: 2.02585s;"></div><div class="star small  " style="left: 27.4513vw; top: 65.0535vh; animation-delay: 1.45804s;"></div><div class="star small  " style="left: 81.226vw; top: 52.0363vh; animation-delay: 3.82976s;"></div><div class="star small  moving" style="left: 77.6566vw; top: 8.14875vh; animation-delay: 3.41503s;"></div><div class="star small plus moving" style="left: 58.81vw; top: 59.4358vh; animation-delay: 4.87913s;"></div><div class="star small plus " style="left: 6.31884vw; top: 44.857vh; animation-delay: 3.72823s;"></div><div class="star small  " style="left: 23.4042vw; top: 39.0506vh; animation-delay: 3.93473s;"></div><div class="star small plus " style="left: 26.089vw; top: 44.2808vh; animation-delay: 0.510918s;"></div><div class="star small plus " style="left: 45.0032vw; top: 92.3776vh; animation-delay: 2.48917s;"></div><div class="star large plus " style="left: 64.97vw; top: 43.4526vh; animation-delay: 2.26397s;"></div><div class="star small plus " style="left: 16.0046vw; top: 60.5915vh; animation-delay: 3.82724s;"></div><div class="star small plus " style="left: 42.9633vw; top: 50.2086vh; animation-delay: 3.7385s;"></div><div class="star small plus " style="left: 90.2866vw; top: 61.8159vh; animation-delay: 4.08468s;"></div><div class="star small plus " style="left: 26.1644vw; top: 49.2524vh; animation-delay: 4.35743s;"></div><div class="star large  " style="left: 5.33663vw; top: 95.5768vh; animation-delay: 4.60299s;"></div><div class="star small plus " style="left: 44.8848vw; top: 67.8579vh; animation-delay: 4.0438s;"></div><div class="star small  " style="left: 88.9575vw; top: 82.9123vh; animation-delay: 3.25244s;"></div><div class="star small  " style="left: 28.6519vw; top: 26.7354vh; animation-delay: 3.89541s;"></div><div class="star small  moving" style="left: 69.7201vw; top: 46.3989vh; animation-delay: 3.60414s;"></div><div class="star large  " style="left: 26.1448vw; top: 36.9211vh; animation-delay: 4.95587s;"></div><div class="star small  " style="left: 87.0104vw; top: 7.89283vh; animation-delay: 3.12085s;"></div><div class="star small  moving" style="left: 43.8702vw; top: 37.5419vh; animation-delay: 0.788593s;"></div><div class="star small  " style="left: 78.6702vw; top: 52.7513vh; animation-delay: 4.37887s;"></div><div class="star large  " style="left: 6.74768vw; top: 79.0617vh; animation-delay: 2.23857s;"></div><div class="star large  " style="left: 90.498vw; top: 26.3479vh; animation-delay: 2.06292s;"></div><div class="star small  " style="left: 20.773vw; top: 95.7368vh; animation-delay: 3.67857s;"></div><div class="star small  " style="left: 86.1872vw; top: 72.4886vh; animation-delay: 1.18177s;"></div><div class="star small  " style="left: 95.2164vw; top: 20.615vh; animation-delay: 1.94648s;"></div><div class="star small  " style="left: 11.9781vw; top: 33.7213vh; animation-delay: 1.48156s;"></div><div class="star small  " style="left: 87.1152vw; top: 4.48256vh; animation-delay: 0.33976s;"></div><div class="star small  " style="left: 66.1428vw; top: 62.8268vh; animation-delay: 0.387939s;"></div><div class="star small  moving" style="left: 65.8252vw; top: 86.1559vh; animation-delay: 0.138424s;"></div><div class="star small plus " style="left: 75.8581vw; top: 48.052vh; animation-delay: 1.31942s;"></div><div class="star large  " style="left: 0.522931vw; top: 88.8246vh; animation-delay: 0.892429s;"></div><div class="star large  " style="left: 65.0673vw; top: 9.36701vh; animation-delay: 4.37788s;"></div><div class="star small  " style="left: 55.0329vw; top: 83.6994vh; animation-delay: 0.36023s;"></div><div class="star small  " style="left: 46.9494vw; top: 1.65368vh; animation-delay: 0.397695s;"></div><div class="star small  " style="left: 9.84663vw; top: 16.8069vh; animation-delay: 3.51069s;"></div><div class="star small  moving" style="left: 34.2555vw; top: 63.8536vh; animation-delay: 2.96489s;"></div><div class="star small  " style="left: 35.4371vw; top: 41.473vh; animation-delay: 0.247287s;"></div><div class="star small plus moving" style="left: 50.4769vw; top: 77.2482vh; animation-delay: 2.56898s;"></div><div class="star small  " style="left: 23.229vw; top: 50.3662vh; animation-delay: 1.01862s;"></div><div class="star large  " style="left: 20.3891vw; top: 29.487vh; animation-delay: 4.60239s;"></div><div class="star small  " style="left: 16.8351vw; top: 19.4425vh; animation-delay: 2.45971s;"></div><div class="star small plus moving" style="left: 21.3138vw; top: 34.2797vh; animation-delay: 1.1463s;"></div><div class="star small plus " style="left: 47.7221vw; top: 97.0927vh; animation-delay: 1.96498s;"></div><div class="star large plus " style="left: 54.2771vw; top: 58.5081vh; animation-delay: 1.43508s;"></div><div class="star large  " style="left: 76.2843vw; top: 82.5095vh; animation-delay: 1.38436s;"></div><div class="star small  " style="left: 34.8254vw; top: 33.8846vh; animation-delay: 4.55157s;"></div><div class="star small  " style="left: 17.53vw; top: 69.049vh; animation-delay: 2.57529s;"></div><div class="star small plus " style="left: 7.27982vw; top: 43.2698vh; animation-delay: 2.21987s;"></div><div class="star small plus moving" style="left: 48.633vw; top: 6.08984vh; animation-delay: 3.59037s;"></div><div class="star large plus " style="left: 23.6243vw; top: 41.7658vh; animation-delay: 1.34223s;"></div><div class="star small plus " style="left: 51.1645vw; top: 7.49221vh; animation-delay: 4.38653s;"></div><div class="star small  " style="left: 85.0744vw; top: 61.7141vh; animation-delay: 2.09402s;"></div><div class="star small plus " style="left: 6.25931vw; top: 73.7509vh; animation-delay: 2.0932s;"></div><div class="star small  moving" style="left: 46.5047vw; top: 63.1686vh; animation-delay: 1.77301s;"></div><div class="star small  " style="left: 3.8042vw; top: 7.50921vh; animation-delay: 4.44619s;"></div><div class="star small  " style="left: 21.5528vw; top: 78.8985vh; animation-delay: 2.17753s;"></div><div class="star small plus " style="left: 89.7906vw; top: 11.238vh; animation-delay: 3.36578s;"></div><div class="star small  " style="left: 0.819519vw; top: 80.5524vh; animation-delay: 1.82581s;"></div><div class="star small plus " style="left: 60.0204vw; top: 92.2567vh; animation-delay: 2.93228s;"></div><div class="star small  " style="left: 18.6541vw; top: 85.1554vh; animation-delay: 4.29406s;"></div><div class="star small  moving" style="left: 44.4403vw; top: 89.02vh; animation-delay: 0.700846s;"></div><div id="give-freely-root-ejkiikneibegknkgimmihdpcbcedgmpo" class="give-freely-root" data-extension-id="ejkiikneibegknkgimmihdpcbcedgmpo" data-extension-name="Volume Booster" style="display: block;"></div></body></html>
